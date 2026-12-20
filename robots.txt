@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://andresmaesdi-arch.github.io/smidgen-waitlist/sitemap.xml

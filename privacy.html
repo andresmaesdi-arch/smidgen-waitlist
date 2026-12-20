@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Privacy – Smidgen waitlist</title>
+<meta name="description" content="How the Smidgen waitlist handles your email address.">
+<link rel="canonical" href="https://andresmaesdi-arch.github.io/smidgen-waitlist/privacy.html">
+<style>
+
+  :root{--paper:#F6EFE4;--paper2:#EFE4D3;--ink:#8E2F45;--text:#2B2320;--muted:#7A6A60;--card:#FFFBF5;--line:#E3D6C4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55}
+  .draftbar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 12px}
+  header,main,footer{max-width:1040px;margin:0 auto;padding:0 22px}
+  .nav{display:flex;align-items:center;gap:10px;padding:22px 0;font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--ink);font-weight:600}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:30px 0 60px}
+  h1{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,7vw,76px);line-height:1.05;margin:0 0 18px}
+  .sub{font-size:19px;color:#4a3f39;margin:0 0 26px}
+  form{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=email]{flex:1 1 240px;font-size:17px;padding:15px 18px;border:2px solid var(--line);border-radius:999px;background:#fff}
+  button{font-size:17px;font-weight:600;padding:15px 26px;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer}
+  .privacy{font-size:14px;color:var(--muted);margin-top:10px}
+  .pill{display:inline-block;font-size:13px;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(255,251,245,.8)}
+  .mock{background:var(--card);border:1.5px solid var(--line);border-radius:36px;padding:26px 22px 30px;position:relative;box-shadow:0 24px 50px rgba(60,30,20,.12);text-align:center}
+  .mock .tag{position:absolute;top:14px;right:14px}
+  .mock .b{font-family:Fraunces,serif;color:var(--ink);font-size:22px;text-align:left;margin-bottom:18px}
+  .hot{width:190px;height:190px;border-radius:50%;margin:26px auto 0;background:radial-gradient(circle at 35% 30%,#B24A60,#8E2F45 60%,#6E2235);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fraunces,serif;position:relative}
+  .hot b{font-size:30px}.hot small{opacity:.85}
+  .chip{display:inline-block;background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:700;border-radius:999px;padding:6px 14px;margin-top:-6px}
+  .chips{margin-top:-14px;position:relative}
+  .smalls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px}
+  .smalls div{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 2px;font-size:13px}
+  section{padding:46px 0;border-top:1.5px solid var(--line)}
+  h2{font-family:Fraunces,Georgia,serif;font-size:34px;margin:0 0 22px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .card p{margin:0;color:#4a3f39}
+  details{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+  summary{font-weight:600;cursor:pointer}
+  details p{margin:10px 0 0;color:#4a3f39}
+  footer{padding:30px 22px 50px;color:var(--muted);font-size:14px;border-top:1.5px solid var(--line)}
+  .confirm{display:none;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 18px;margin-top:14px}
+  @media (max-width:780px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+
+  :root{--paper:#F2F4F1;--paper2:#E7EBE5;--ink:#3E5C4A;--text:#1A1D1B;--muted:#5F6661;--card:#FFFFFF;--line:#E1E4E0;--lime:#D6F04A}
+  body{font-family:"Atkinson Hyperlegible",Inter,system-ui,-apple-system,sans-serif}
+  h1,h2,.nav,.mock .b{font-family:"Atkinson Hyperlegible",Inter,sans-serif}
+  button{background:var(--text);color:#F2F4F1}
+  .draftbar{background:var(--text);color:#F2F4F1}
+
+  .mock{text-align:left}
+  .mt{font-size:14px;color:var(--muted);margin:4px 0 12px}
+  .step{background:#fff;border:1.5px solid var(--line);border-radius:20px;height:210px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;line-height:1.2;padding:0 20px}
+  .hl{background:linear-gradient(transparent 55%, var(--lime) 55%, var(--lime) 95%, transparent 95%)}
+  .dots{display:flex;gap:8px;justify-content:center;margin:16px 0}
+  .dots b{width:10px;height:10px;border-radius:50%;background:#D3D8D2}.dots b.on{background:var(--lime);box-shadow:0 0 0 2px var(--text) inset}
+  .start{background:var(--text);color:var(--paper);border-radius:16px;text-align:center;font-weight:700;font-size:18px;padding:16px 0}
+  .sm{text-align:center;text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:14px}
+
+  h1,h2{font-weight:700;letter-spacing:-.5px}
+
+</style>
+<style>main{max-width:760px;margin:0 auto;padding:10px 22px 40px} main h1{font-size:40px} main h2{font-size:24px;margin-top:28px}</style>
+</head>
+<body>
+<header><div class="nav"><a href="./" style="color:inherit;text-decoration:none">Smidgen</a></div></header>
+<main>
+<h1>Privacy</h1>
+<p>This page explains what happens to your email address if you join the Smidgen waitlist. Smidgen is a brain dump and tiny-next-step app for people with ADHD. It is not available yet.</p>
+<h2>What we collect</h2>
+<p>Only the email address you type into the waitlist form, plus the address of the page you signed up on and the website that linked you here (if any). We do not ask for your name or any health or personal details.</p>
+<h2>How it is used</h2>
+<p>To count how many people want Smidgen and to email you about Smidgen, for example whether we build it and when you can try it. We do not sell or share your email for marketing.</p>
+<h2>Who processes it</h2>
+<p>The form is delivered by FormSubmit (formsubmit.co), which forwards each sign-up by email to our inbox at Google (Gmail), where the waitlist is kept. The site is hosted on GitHub Pages. Visits are counted with a Stats4U counter that does not use cookies; it records page views, approximate location, device and referring sites.</p>
+<h2>Your choices</h2>
+<p>You can leave the waitlist or ask us to delete your email at any time by replying to any email from us or writing to <a href="mailto:andresmaesdi@gmail.com">andresmaesdi@gmail.com</a>. If Smidgen is not built, the waitlist is deleted after the test ends.</p>
+<p><a href="./">Back to Smidgen</a></p>
+</main>
+</body>
+</html>

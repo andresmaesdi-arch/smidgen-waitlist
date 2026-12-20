@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Brain Dump ADHD App – Smidgen | One Tiny Next Step Waitlist</title>
+<meta name="description" content="Smidgen is a brain dump app for ADHD: dump what you are avoiding, pick one thing and see only the tiny next step, with a 2-minute start timer. Join the waitlist.">
+<style>
+
+  :root{--paper:#F6EFE4;--paper2:#EFE4D3;--ink:#8E2F45;--text:#2B2320;--muted:#7A6A60;--card:#FFFBF5;--line:#E3D6C4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55}
+  .draftbar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 12px}
+  header,main,footer{max-width:1040px;margin:0 auto;padding:0 22px}
+  .nav{display:flex;align-items:center;gap:10px;padding:22px 0;font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--ink);font-weight:600}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:30px 0 60px}
+  h1{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,7vw,76px);line-height:1.05;margin:0 0 18px}
+  .sub{font-size:19px;color:#4a3f39;margin:0 0 26px}
+  form{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=email]{flex:1 1 240px;font-size:17px;padding:15px 18px;border:2px solid var(--line);border-radius:999px;background:#fff}
+  button{font-size:17px;font-weight:600;padding:15px 26px;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer}
+  .privacy{font-size:14px;color:var(--muted);margin-top:10px}
+  .pill{display:inline-block;font-size:13px;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(255,251,245,.8)}
+  .mock{background:var(--card);border:1.5px solid var(--line);border-radius:36px;padding:26px 22px 30px;position:relative;box-shadow:0 24px 50px rgba(60,30,20,.12);text-align:center}
+  .mock .tag{position:absolute;top:14px;right:14px}
+  .mock .b{font-family:Fraunces,serif;color:var(--ink);font-size:22px;text-align:left;margin-bottom:18px}
+  .hot{width:190px;height:190px;border-radius:50%;margin:26px auto 0;background:radial-gradient(circle at 35% 30%,#B24A60,#8E2F45 60%,#6E2235);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fraunces,serif;position:relative}
+  .hot b{font-size:30px}.hot small{opacity:.85}
+  .chip{display:inline-block;background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:700;border-radius:999px;padding:6px 14px;margin-top:-6px}
+  .chips{margin-top:-14px;position:relative}
+  .smalls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px}
+  .smalls div{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 2px;font-size:13px}
+  section{padding:46px 0;border-top:1.5px solid var(--line)}
+  h2{font-family:Fraunces,Georgia,serif;font-size:34px;margin:0 0 22px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .card p{margin:0;color:#4a3f39}
+  details{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+  summary{font-weight:600;cursor:pointer}
+  details p{margin:10px 0 0;color:#4a3f39}
+  footer{padding:30px 22px 50px;color:var(--muted);font-size:14px;border-top:1.5px solid var(--line)}
+  .confirm{display:none;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 18px;margin-top:14px}
+  @media (max-width:780px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+
+  :root{--paper:#F2F4F1;--paper2:#E7EBE5;--ink:#3E5C4A;--text:#1A1D1B;--muted:#5F6661;--card:#FFFFFF;--line:#E1E4E0;--lime:#D6F04A}
+  body{font-family:"Atkinson Hyperlegible",Inter,system-ui,-apple-system,sans-serif}
+  h1,h2,.nav,.mock .b{font-family:"Atkinson Hyperlegible",Inter,sans-serif}
+  button{background:var(--text);color:#F2F4F1}
+  .draftbar{background:var(--text);color:#F2F4F1}
+
+  .mock{text-align:left}
+  .mt{font-size:14px;color:var(--muted);margin:4px 0 12px}
+  .step{background:#fff;border:1.5px solid var(--line);border-radius:20px;height:210px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;line-height:1.2;padding:0 20px}
+  .hl{background:linear-gradient(transparent 55%, var(--lime) 55%, var(--lime) 95%, transparent 95%)}
+  .dots{display:flex;gap:8px;justify-content:center;margin:16px 0}
+  .dots b{width:10px;height:10px;border-radius:50%;background:#D3D8D2}.dots b.on{background:var(--lime);box-shadow:0 0 0 2px var(--text) inset}
+  .start{background:var(--text);color:var(--paper);border-radius:16px;text-align:center;font-weight:700;font-size:18px;padding:16px 0}
+  .sm{text-align:center;text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:14px}
+
+  h1,h2{font-weight:700;letter-spacing:-.5px}
+
+</style>
+<script>
+  window.WAITLIST = { FORM_ENDPOINT: "https://formsubmit.co/ajax/andresmaesdi@gmail.com", BRAND: "Smidgen" };
+</script>
+<link rel="canonical" href="https://andresmaesdi-arch.github.io/smidgen-waitlist/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brain Dump ADHD App – Smidgen | One Tiny Next Step Waitlist">
+<meta property="og:description" content="Smidgen is a brain dump app for ADHD: dump what you are avoiding, pick one thing and see only the tiny next step, with a 2-minute start timer. Join the waitlist.">
+<meta property="og:url" content="https://andresmaesdi-arch.github.io/smidgen-waitlist/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Brain Dump ADHD App \u2013 Smidgen | One Tiny Next Step Waitlist", "url": "https://andresmaesdi-arch.github.io/smidgen-waitlist/", "description": "Smidgen is a brain dump app for ADHD: dump what you are avoiding, pick one thing and see only the tiny next step, with a 2-minute start timer. Join the waitlist.", "about": "a brain dump and tiny-next-step app for people with ADHD", "keywords": "brain dump adhd, brain dump app, adhd task app, task paralysis"}</script>
+<style>h1 .h1b{font-weight:inherit}</style>
+</head>
+<body>
+<header><div class="nav"><span style="display:inline-block;background:#D6F04A;border-radius:6px;padding:0 8px;margin-right:8px;font-weight:700">→</span>Smidgen</div></header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Brain dump for ADHD:<br><span class="h1b">stuck? Start with one tiny step.</span></h1>
+      <p class="sub">Smidgen is built but not in the app store yet. Dump what's stuck, pick one thing, and see only the first small step, with a short timer to get you started.</p>
+      <form id="wl" method="POST" novalidate>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <label for="email" style="position:absolute;left:-9999px">Email</label>
+        <input id="email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button type="submit">Join the waitlist</button>
+      </form>
+      <p class="privacy">We only email you about Smidgen. Unsubscribe anytime. <a href="privacy.html" style="color:inherit">Privacy policy</a></p>
+      <p class="formmsg" id="formmsg" role="alert" style="display:none;font-size:14px;margin-top:10px"></p>
+      <div class="confirm" id="confirm" role="status"><strong>You're on the list.</strong><br>Thanks for telling us you want this. Smidgen isn't in the app store yet, so there's no download. We'll email you when we decide whether to launch it.</div>
+    </div>
+
+    <div class="mock" aria-label="App preview of the Smidgen step screen with sample data">
+      <span class="pill tag">App preview · sample data</span>
+      <div class="b">Smidgen</div>
+      <div class="mt">Laundry · sample</div>
+      <div class="step"><span><span class="hl">Pick</span> out 5 things</span></div>
+      <div class="dots"><b class="on"></b><b></b><b></b><b></b></div>
+      <div class="start">Start 2 min</div>
+      <div class="sm">Too big, make it smaller</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="cards">
+      <div class="card"><h3>Dump what's stuck</h3><p>Type whatever you're avoiding, one line each: laundry, a message to your landlord, a pile of papers. It's out of your head and in one list.</p></div>
+      <div class="card"><h3>One small step, full screen</h3><p>Pick one thing and Smidgen shows only its first step, with a "Start 2 min" button. Still too big? Tap "Too big, make it smaller" and it splits into two smaller steps. Steps come from hand-written templates, no AI.</p></div>
+      <div class="card"><h3>Wins, no streaks</h3><p>Every finished step counts as a win. Smidgen counts the days you moved this week, and a missed day never resets anything.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why a waitlist?</h2>
+    <p>Smidgen is built as a working prototype, but we haven't launched it. Your sign-up tells us whether enough people want it for us to put it in the app store.</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Is it available now?</summary><p>No. Smidgen is built but not in any app store yet. If we launch it, people on the waitlist hear first.</p></details>
+    <details><summary>What will it cost?</summary><p>We haven't set a price. The prototype tests a free trial followed by a subscription, but nothing is decided. If we launch, you'll see the price and renewal terms before you pay anything. Joining the waitlist costs nothing.</p></details>
+    <details><summary>Is my email used for anything else?</summary><p>No. We use it only to send updates about Smidgen, such as whether we're launching it and when you can try it. We don't sell it. Every email has a way to opt out, and you can ask us to delete your email at any time.</p></details>
+    <details><summary>Is Smidgen a treatment for ADHD?</summary><p>No. Smidgen is made for people who get stuck starting things, including people with ADHD. It helps you find a first step and start it. It does not diagnose or treat ADHD or any other condition.</p></details>
+  </section>
+</main>
+<footer>
+  Smidgen · App preview · sample data · <a href="privacy.html" style="color:inherit">Privacy policy</a><br>
+  Smidgen is a tool for getting started on tasks. It does not diagnose or treat any condition.
+</footer>
+<script>
+(function () {
+  var cfg = window.WAITLIST, form = document.getElementById('wl');
+  var email = document.getElementById('email'), msg = document.getElementById('formmsg');
+  var confirmBox = document.getElementById('confirm'), button = form.querySelector('button');
+  function say(t) { msg.textContent = t; msg.style.display = 'block'; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.style.display = 'none';
+    var v = email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { email.focus(); say('Please enter a valid email address.'); return; }
+    if (form.botcheck && form.botcheck.checked) return;
+    button.disabled = true;
+    fetch(cfg.FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email: v, brand: cfg.BRAND, page: location.href, referrer: document.referrer || '(direct)', _subject: cfg.BRAND + ' waitlist sign-up', _template: 'table', _captcha: 'false' })
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error('bad'); confirmBox.style.display = 'block'; form.style.display = 'none'; }); })
+      .catch(function () { say('Something went wrong. Please try again in a minute.'); })
+      .then(function () { button.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
